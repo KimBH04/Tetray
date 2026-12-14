@@ -29,6 +29,19 @@ const GAME_OVER_SIZE: i32 = 30;
 const GAME_OVER_MARGIN: i32 = 20;
 // 오른쪽 위 레벨 표시 여백
 const LEVEL_MARGIN: i32 = 10;
+// 왼쪽 아래 조작 키 설명 ('[키]: 동작' 형식)
+const CONTROLS: [(&str, &str); 7] = [
+    ("[Left/Right]", "Move"),
+    ("[Down]", "Soft Drop"),
+    ("[Space]", "Hard Drop"),
+    ("[Up/X]", "Rotate Right"),
+    ("[Z]", "Rotate Left"),
+    ("[A]", "Rotate 180"),
+    ("[C/Shift]", "Hold"),
+];
+const CONTROLS_MARGIN: i32 = 10;
+const CONTROLS_SIZE: i32 = 16;
+const CONTROLS_LINE: i32 = CONTROLS_SIZE + 4;
 
 fn to_color((r, g, b, a): RGBA) -> Color {
     Color::new(r, g, b, a)
@@ -170,6 +183,17 @@ fn draw_level(d: &mut impl RaylibDraw, text: &str, text_width: i32) {
     d.draw_text(text, SCREEN_W - text_width - LEVEL_MARGIN, LEVEL_MARGIN, LABEL_SIZE, Color::DARKGRAY);
 }
 
+// 화면 왼쪽 아래 모서리에 배치, 모든 줄의 콜론 위치를 가장 긴 키 너비에 맞춤
+fn draw_controls(d: &mut impl RaylibDraw, key_width: i32) {
+    let top = SCREEN_H - CONTROLS_MARGIN - CONTROLS.len() as i32 * CONTROLS_LINE + 4;
+    let colon_x = CONTROLS_MARGIN + key_width;
+    for (i, (key, action)) in CONTROLS.iter().enumerate() {
+        let y = top + i as i32 * CONTROLS_LINE;
+        d.draw_text(key, CONTROLS_MARGIN, y, CONTROLS_SIZE, Color::GRAY);
+        d.draw_text(&format!(" : {action}"), colon_x, y, CONTROLS_SIZE, Color::GRAY);
+    }
+}
+
 fn draw_game_over(d: &mut impl RaylibDraw, text_width: i32) {
     let y = SCREEN_H - GAME_OVER_SIZE - GAME_OVER_MARGIN;
     d.draw_text(GAME_OVER_TEXT, GAME_OVER_MARGIN, y, GAME_OVER_SIZE, Color::RED);
@@ -189,6 +213,11 @@ fn main() {
         .build();
 
     let game_over_width = win.measure_text(GAME_OVER_TEXT, GAME_OVER_SIZE);
+    let controls_key_width = CONTROLS
+        .iter()
+        .map(|(key, _)| win.measure_text(key, CONTROLS_SIZE))
+        .max()
+        .unwrap_or(0);
 
     let mut runner = TetrayRunner::new();
     runner.run();
@@ -206,6 +235,7 @@ fn main() {
         draw_side_panels(&mut d, &view);
         d.draw_fps(10, 10);
         draw_level(&mut d, &level_text, level_width);
+        draw_controls(&mut d, controls_key_width);
         if view.ended {
             draw_game_over(&mut d, game_over_width);
         }
