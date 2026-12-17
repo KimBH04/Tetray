@@ -1,6 +1,6 @@
 use std::{sync::{Arc, Mutex, atomic::{AtomicBool, Ordering}, mpsc::{RecvTimeoutError, Sender, channel}}, thread::{self, JoinHandle}, time::{Duration, Instant, SystemTime, UNIX_EPOCH}};
 
-use crate::tetray::{game::{Command, Game, GameView}, tetromino::Rotate};
+use crate::tet::{game::{Command, Game, GameView}, tetromino::Rotate};
 
 #[derive(Clone, Copy)]
 pub enum Msg { HardDrop, SoftDrop, Hold, Quit }

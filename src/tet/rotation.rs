@@ -1,4 +1,4 @@
-use crate::tetray::tetromino::{MinoKind, Rotate};
+use crate::tet::tetromino::{MinoKind, Rotate};
 
 #[rustfmt::skip]
 const OFFSETS_DEFAULT: [[(i32, i32); 5]; 4] = [

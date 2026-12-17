@@ -1,4 +1,4 @@
-use crate::tetray::{bag::{Bag, CASE_COUNT}, board::Board, rotation::get_kick_positions, score::Score, tetromino::{Matrix5x5, MinoKind, Rotate, Tetromino}};
+use crate::tet::{bag::{Bag, CASE_COUNT}, board::Board, rotation::get_kick_positions, score::Score, tetromino::{Matrix5x5, MinoKind, Rotate, Tetromino}};
 
 const NEXT_PREVIEW_COUNT: usize = 5;
 

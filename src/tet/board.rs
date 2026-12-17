@@ -1,4 +1,4 @@
-use crate::tetray::tetromino::{Matrix5x5, MINO_SIZE, MinoKind};
+use crate::tet::tetromino::{Matrix5x5, MINO_SIZE, MinoKind};
 
 pub const BOARD_DEPTH: usize = 40;
 pub const BOARD_WIDTH: usize = 10;

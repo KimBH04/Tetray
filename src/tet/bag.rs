@@ -1,4 +1,4 @@
-use crate::tetray::tetromino::{MINO_COUNT, MinoKind};
+use crate::tet::tetromino::{MINO_COUNT, MinoKind};
 
 pub const CASE_COUNT: usize = {
     let mut i = 1;

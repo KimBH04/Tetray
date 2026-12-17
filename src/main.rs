@@ -1,11 +1,11 @@
-mod tetray;
+mod tet;
 
 use sola_raylib::{color::Color, consts::KeyboardKey, drawing::RaylibDraw, RaylibHandle};
 
-use crate::tetray::board::{BOARD_DEPTH, BOARD_WIDTH};
-use crate::tetray::game::GameView;
-use crate::tetray::runner::TetrayRunner;
-use crate::tetray::tetromino::{MINO_SIZE, MinoKind, RGBA, Rotate};
+use crate::tet::board::{BOARD_DEPTH, BOARD_WIDTH};
+use crate::tet::game::GameView;
+use crate::tet::runner::TetrayRunner;
+use crate::tet::tetromino::{MINO_SIZE, MinoKind, RGBA, Rotate};
 
 // 화면에 그릴 행 수 (보드 하단 기준, 스폰 영역 포함)
 const VISIBLE_ROWS: usize = 22;
