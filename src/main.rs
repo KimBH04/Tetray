@@ -4,7 +4,7 @@ use sola_raylib::{color::Color, consts::KeyboardKey, drawing::RaylibDraw, Raylib
 
 use crate::tet::board::{BOARD_DEPTH, BOARD_WIDTH};
 use crate::tet::game::GameView;
-use crate::tet::runner::TetrayRunner;
+use crate::tet::runner::TetRunner;
 use crate::tet::tetromino::{MINO_SIZE, MinoKind, RGBA, Rotate};
 
 // 화면에 그릴 행 수 (보드 하단 기준, 스폰 영역 포함)
@@ -47,7 +47,7 @@ fn to_color((r, g, b, a): RGBA) -> Color {
     Color::new(r, g, b, a)
 }
 
-fn handle_input(win: &RaylibHandle, runner: &mut TetrayRunner) {
+fn handle_input(win: &RaylibHandle, runner: &mut TetRunner) {
     if win.is_key_pressed(KeyboardKey::KEY_LEFT) || win.is_key_pressed_repeat(KeyboardKey::KEY_LEFT) {
         runner.try_move(-1);
     }
@@ -219,7 +219,7 @@ fn main() {
         .max()
         .unwrap_or(0);
 
-    let mut runner = TetrayRunner::new();
+    let mut runner = TetRunner::new();
     runner.run();
 
     while !win.window_should_close() {

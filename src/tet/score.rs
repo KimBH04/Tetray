@@ -2,7 +2,7 @@ use std::{env::home_dir, fs::File, io::{Read, Write}, path::PathBuf};
 
 fn get_highscore_path() -> Option<PathBuf> {
     if let Some(mut p) = home_dir() {
-        p.push("tetray_highscore.txt");
+        p.push("tet_highscore.txt");
         Some(p)
     } else {
         None

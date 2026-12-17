@@ -5,26 +5,26 @@ use crate::tet::{game::{Command, Game, GameView}, tetromino::Rotate};
 #[derive(Clone, Copy)]
 pub enum Msg { HardDrop, SoftDrop, Hold, Quit }
 
-pub struct TetrayRunner {
+pub struct TetRunner {
     game: Arc<Mutex<Game>>,
     sender_opt: Option<Sender<Msg>>,
     handle_opt: Option<JoinHandle<()>>,
     running: Arc<AtomicBool>,
 }
 
-impl Drop for TetrayRunner {
+impl Drop for TetRunner {
     fn drop(&mut self) {
         self.stop();
     }
 }
 
-impl TetrayRunner {
+impl TetRunner {
     pub fn new() -> Self {
         let seed = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .map(|d| d.as_nanos() as u64)
             .unwrap_or(0);
-        TetrayRunner::new_manual_seed(seed as usize)
+        TetRunner::new_manual_seed(seed as usize)
     }
     
     pub fn new_manual_seed(seed: usize) -> Self {
