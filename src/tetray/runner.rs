@@ -140,9 +140,9 @@ impl TetrayRunner {
         }
 
         let mut game = self.game.lock().unwrap();
-        _ = game.command(Command::Hold);
+        let res = game.command(Command::Hold);
 
-        if let Some(s) = &self.sender_opt {
+        if res.is_ok() && let Some(s) = &self.sender_opt {
             s.clone().send(Msg::Hold).unwrap();
         }
     }
